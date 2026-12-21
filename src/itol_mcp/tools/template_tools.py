@@ -643,7 +643,7 @@ def _rows_from_data(
         ]
     if table_file:
         text = runtime.workspace.read_text(table_file, max_bytes=runtime.config.max_file_bytes)
-        return table_to_rows(text)
+        return table_to_rows(text, max_rows=runtime.config.max_rows)
     return []
 
 
@@ -678,6 +678,7 @@ def _taxonomy_spec(
     spec.column = column
     spec.palette = palette
     spec.id_column = id_column or "id"
+    spec.max_rows = runtime.config.max_rows
     return True
 
 
@@ -1301,13 +1302,14 @@ def _bundle_impl(
             text = runtime.workspace.read_text(
                 str(item["table_file"]), max_bytes=runtime.config.max_file_bytes
             )
-            ts.data_rows = table_to_rows(text)
+            ts.data_rows = table_to_rows(text, max_rows=runtime.config.max_rows)
         elif tree_text and tax_text:
             ts.tree = tree_text
             ts.taxonomy = tax_text
             ts.column = item.get("column")
             ts.palette = item.get("palette")
             ts.id_column = str(item.get("id_column") or "id")
+            ts.max_rows = runtime.config.max_rows
         built.append(ts)
 
     data = create_templates_bundle(built, runtime.workspace, bundle_name=bundle_name)

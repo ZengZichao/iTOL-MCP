@@ -221,6 +221,23 @@ def test_health_check_api_key_env_var(runtime: Runtime, monkeypatch) -> None:
     assert _api_key_configured(runtime) is True
 
 
+def test_health_check_api_key_env_only_no_key_file(
+    runtime: Runtime, monkeypatch, respx_mock
+) -> None:
+    """仅环境变量配置密钥且密钥文件不存在时，健康检查不应因 stat 失败而抛异常。"""
+    import respx
+
+    monkeypatch.setenv(KEY_ENV_VAR, "abcdef12345678")
+    assert not runtime.config.effective_key_file().exists()
+    respx_mock.head(f"{ITOL_BASE}/help.cgi").mock(
+        return_value=respx.MockResponse(200, text="<html>")
+    )
+    res = _health_check_impl(runtime)
+    checks = {c["name"]: c for c in res.data["checks"]}
+    assert checks["api_key"]["status"] == "OK"
+    assert "环境变量" in checks["api_key"]["detail"]
+
+
 def test_health_check_api_key_file_bad_perms(runtime: Runtime, monkeypatch) -> None:
     """密钥文件权限过宽 → api_key=WARN。"""
     kf = runtime.config.effective_key_file()

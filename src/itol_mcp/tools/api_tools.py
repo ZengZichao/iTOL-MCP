@@ -421,6 +421,8 @@ def _upload_export_impl(
             width=width,
             height=height,
             extra_params=extra_params,
+            force=force,
+            display_mode=display_mode,
         )
         target = _target_output(runtime, output, tree_id, fmt)
         if output and str(target) != str(path):

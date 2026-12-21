@@ -197,9 +197,9 @@ def split_commas(value: str | None) -> list[str]:
     return [part.strip() for part in str(value).split(",") if part.strip()]
 
 
-def table_to_rows(table_text: str) -> list[dict[str, Any]]:
+def table_to_rows(table_text: str, max_rows: int | None = None) -> list[dict[str, Any]]:
     """表格文本 → 记录列表（NaN 转为 None，全部保留为字符串/数值原始形态）。"""
-    df = parse_table_text(table_text)
+    df = parse_table_text(table_text, max_rows=max_rows)
     records: list[dict[str, Any]] = []
     for _, row in df.iterrows():
         rec: dict[str, Any] = {}

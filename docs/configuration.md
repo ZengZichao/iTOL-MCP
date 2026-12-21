@@ -80,9 +80,9 @@ itol-mcp --transport http --host 127.0.0.1 --port 8731
 | 工作区根目录 | `ITOL_MCP_WORKSPACE` > `workspace_dir`（配置文件或 `--workspace`）> `<cwd>/.itol_mcp_workspace` |
 | 密钥文件路径 | `ITOL_MCP_KEY_FILE` > `key_file`（配置文件，默认 `~/.config/itol-mcp/.itolapi.key`） |
 | 导出目录 | `export_dir`（配置文件）> `<workspace>/exports` |
-| 模板目录 | `template_dir`（配置文件）> `<workspace>/templates` |
 
 > 提示：若同时设置了 `ITOL_MCP_WORKSPACE` 与 `--workspace`，以环境变量为准。
+> 模板输出目录固定为 `<workspace>/templates/`，可通过各模板工具的 `output` 参数自定义路径。
 
 ## 配置文件
 
@@ -95,13 +95,12 @@ itol-mcp --transport http --host 127.0.0.1 --port 8731
 | `workspace_dir` | `null`（回落到 `<cwd>/.itol_mcp_workspace`） | 工作区根目录（启动时自动创建） |
 | `key_file` | `null`（回落到 `~/.config/itol-mcp/.itolapi.key`） | API Key 密钥文件路径 |
 | `export_dir` | `null`（回落到 `<workspace>/exports`） | 导出文件默认目录 |
-| `template_dir` | `null`（回落到 `<workspace>/templates`） | 模板目录预留配置（当前模板工具固定写入 `<workspace>/templates/`，可通过各工具 `output` 参数指定路径） |
 | `timeout` | `120.0` | 上传/导出 HTTP 超时（秒） |
 | `max_retries` | `3` | 429/5xx 及网络错误的重试次数（指数退避） |
 | `backoff_factor` | `1.0` | 指数退避因子 |
 | `max_file_bytes` | `52428800` | 单文件读取上限（50 MB） |
 | `max_upload_files` | `50` | 单次上传 ZIP 内文件数上限（含树文件） |
-| `max_rows` | `200000` | 表格行数上限预留配置（当前版本未在解析时强制截断） |
+| `max_rows` | `200000` | 表格行数上限：所有工作区表格解析超过该行数即报错 |
 | `strict_permissions` | `false` | 为 `true` 时，密钥文件权限含 group/other 位将拒绝读取 |
 | `log_level` | `INFO` | 日志级别（`DEBUG` / `INFO` / `WARNING` / `ERROR`） |
 

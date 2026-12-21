@@ -110,6 +110,13 @@ def test_parse_table_text_comment() -> None:
     assert list(df.columns) == ["id", "d"]
 
 
+def test_parse_table_text_max_rows() -> None:
+    text = "id,d\nA,x\nB,y\n"
+    assert len(parse_table_text(text, max_rows=2)) == 2
+    with pytest.raises(WorkspaceError, match="max_rows"):
+        parse_table_text(text, max_rows=1)
+
+
 def test_parse_table_text_empty() -> None:
     with pytest.raises(WorkspaceError, match="为空"):
         parse_table_text("   ")

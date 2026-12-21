@@ -35,7 +35,6 @@ class ServerConfig:
     workspace_dir: Path | None = None
     key_file: str = DEFAULT_KEY_FILE
     export_dir: Path | None = None
-    template_dir: Path | None = None
     timeout: float = 120.0
     max_retries: int = 3
     backoff_factor: float = 1.0
@@ -70,14 +69,6 @@ class ServerConfig:
             p = Path(self.export_dir).expanduser().resolve()
         else:
             p = workspace / "exports"
-        p.mkdir(parents=True, exist_ok=True)
-        return p
-
-    def effective_template_dir(self, workspace: Path) -> Path:
-        if self.template_dir is not None:
-            p = Path(self.template_dir).expanduser().resolve()
-        else:
-            p = workspace / "templates"
         p.mkdir(parents=True, exist_ok=True)
         return p
 
@@ -121,7 +112,6 @@ def _apply_yaml(cfg: ServerConfig, path: Path) -> ServerConfig:
         "workspace_dir",
         "key_file",
         "export_dir",
-        "template_dir",
         "timeout",
         "max_retries",
         "backoff_factor",

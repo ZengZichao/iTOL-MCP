@@ -157,6 +157,7 @@ def _health_check_impl(runtime: Runtime) -> ToolResult:
 
     # 4) 密钥文件
     key_file = runtime.config.effective_key_file()
+    key_file_ok = key_file.is_file() and key_file.stat().st_size > 0
     if not _api_key_configured(runtime):
         checks.append(
             {
@@ -165,7 +166,7 @@ def _health_check_impl(runtime: Runtime) -> ToolResult:
                 "detail": "未配置 API Key：上传/删除不可用，导出可用（可通过 api_key 参数、环境变量 ITOL_API_KEY 或 itol_config_set_api_key 配置）",
             }
         )
-    else:
+    elif key_file_ok:
         mode = stat.S_IMODE(key_file.stat().st_mode)
         if mode & 0o077:
             checks.append(
@@ -179,6 +180,14 @@ def _health_check_impl(runtime: Runtime) -> ToolResult:
             checks.append(
                 {"name": "api_key", "status": "OK", "detail": f"API Key 已配置（{key_file}）"}
             )
+    else:
+        checks.append(
+            {
+                "name": "api_key",
+                "status": "OK",
+                "detail": "API Key 已配置（环境变量 ITOL_API_KEY）",
+            }
+        )
 
     # 5) 模板注册表
     n_types = len(list_template_types())

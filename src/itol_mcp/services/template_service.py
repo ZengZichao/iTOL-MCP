@@ -385,6 +385,7 @@ class TemplateSpec:
     column: str | None = None
     palette: str | None = None
     id_column: str = "id"
+    max_rows: int | None = None
 
 
 def _normalize_separator(sep: str) -> str:
@@ -561,19 +562,27 @@ def _maybe_taxonomy_rows(
     id_col = spec.id_column or "id"
     if info.type_name == "color_strip":
         rows, w = build_color_strip_rows(
-            spec.tree, spec.taxonomy, id_col, spec.column, spec.palette, None
+            spec.tree,
+            spec.taxonomy,
+            id_col,
+            spec.column,
+            spec.palette,
+            None,
+            max_rows=spec.max_rows,
         )
         warnings.extend(w)
         return rows, warnings
 
     # 检测列是否为数值列
-    df = load_taxonomy_table(spec.taxonomy, id_column=id_col)
+    df = load_taxonomy_table(spec.taxonomy, id_column=id_col, max_rows=spec.max_rows)
     col_vals = df[spec.column].astype(str).tolist() if spec.column in df.columns else []
     numeric = pd.to_numeric(
         pd.Series([v for v in col_vals if v.strip() != ""]), errors="coerce"
     ).dropna()
     try:
-        numerics = numeric_column_values(spec.tree, spec.taxonomy, id_col, spec.column)
+        numerics = numeric_column_values(
+            spec.tree, spec.taxonomy, id_col, spec.column, max_rows=spec.max_rows
+        )
     except TemplateError:
         numerics = []
     if info.type_name == "gradient":

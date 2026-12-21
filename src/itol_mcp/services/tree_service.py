@@ -231,11 +231,13 @@ def _strip_newick_comments(text: str) -> str:
     return "".join(result)
 
 
-def validate_taxonomy_text(taxonomy_text: str, id_column: str = "id") -> list[dict[str, str]]:
+def validate_taxonomy_text(
+    taxonomy_text: str, id_column: str = "id", max_rows: int | None = None
+) -> list[dict[str, str]]:
     """分类表校验，返回 ``[{level, message}]``。"""
     checks: list[dict[str, str]] = []
     try:
-        df = parse_table_text(taxonomy_text)
+        df = parse_table_text(taxonomy_text, max_rows=max_rows)
     except Exception as exc:
         return [{"level": "CRITICAL", "message": f"分类表解析失败：{exc}"}]
     if id_column not in df.columns:
@@ -357,13 +359,16 @@ def validate_batch(
     sequence_text: str | None = None,
     alphabet: str = "auto",
     id_column: str = "id",
+    max_rows: int | None = None,
 ) -> dict[str, Any]:
     """批量校验树/分类表/序列，返回 ``{"checks": {...}, "all_passed": bool}``。"""
     result: dict[str, list[dict[str, str]]] = {}
     if tree_text is not None:
         result["tree"] = validate_tree_text(tree_text)
     if taxonomy_text is not None:
-        result["taxonomy"] = validate_taxonomy_text(taxonomy_text, id_column=id_column)
+        result["taxonomy"] = validate_taxonomy_text(
+            taxonomy_text, id_column=id_column, max_rows=max_rows
+        )
     if sequence_text is not None:
         result["sequence"] = validate_sequence_text(sequence_text, alphabet=alphabet)
 

@@ -11,9 +11,6 @@ key_file: null
 # 导出目录（默认 <workspace>/exports）
 export_dir: null
 
-# 模板目录配置项（当前模板工具固定写入 <workspace>/templates/，可通过各工具 output 参数指定路径）
-template_dir: null
-
 # 网络
 timeout: 120.0          # 上传/导出超时（秒）
 max_retries: 3          # 429/5xx 与网络错误重试次数
@@ -22,7 +19,7 @@ backoff_factor: 1.0     # 指数退避因子
 # 文件限制
 max_file_bytes: 52428800        # 单文件读取上限 50MB
 max_upload_files: 50            # 单次上传 ZIP 内文件上限（含树文件）
-max_rows: 200000                # 表格行数上限（预留配置，当前版本未强制截断）
+max_rows: 200000                # 表格行数上限（解析时超过即报错）
 
 # 密钥文件权限严格模式：true 时 group/other 权限位存在即拒绝读取
 strict_permissions: false

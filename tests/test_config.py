@@ -54,15 +54,13 @@ def test_effective_key_file_env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch)
     assert ServerConfig().effective_key_file() == (tmp_path / "k" / "key.txt").resolve()
 
 
-def test_effective_export_and_template_dirs(tmp_path: Path) -> None:
+def test_effective_export_dir(tmp_path: Path) -> None:
     ws = tmp_path / "ws"
-    cfg = ServerConfig(export_dir=tmp_path / "exp", template_dir=tmp_path / "tpl")
+    cfg = ServerConfig(export_dir=tmp_path / "exp")
     assert cfg.effective_export_dir(ws) == (tmp_path / "exp").resolve()
-    assert cfg.effective_template_dir(ws) == (tmp_path / "tpl").resolve()
     # 缺省回落到工作区
     cfg2 = ServerConfig()
     assert cfg2.effective_export_dir(ws) == (ws / "exports").resolve()
-    assert cfg2.effective_template_dir(ws) == (ws / "templates").resolve()
 
 
 # ---------------------------------------------------------------------------

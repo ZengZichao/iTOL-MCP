@@ -266,6 +266,8 @@ class ITOLClient:
         width: int | None = None,
         height: int | None = None,
         extra_params: dict | None = None,
+        force: bool = False,
+        display_mode: int | None = None,
     ) -> tuple[str, Path]:
         """一步「上传 → 等待 → 导出」，返回 ``(tree_id, file_path)``。"""
         tree_id, _warnings = self.upload(
@@ -274,6 +276,7 @@ class ITOLClient:
             project_name=project_name or tree_file.stem,
             tree_name=tree_name or tree_file.stem,
             tree_description=tree_description,
+            force=force,
         )
         path = self.export(
             tree_id,
@@ -283,6 +286,7 @@ class ITOLClient:
             dpi=dpi,
             width=width,
             height=height,
+            display_mode=display_mode,
             extra_params=extra_params,
             wait=wait,
         )

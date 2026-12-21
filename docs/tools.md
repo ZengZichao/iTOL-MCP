@@ -461,7 +461,7 @@ ZIP 规则：树文件在 ZIP 内统一规范为 `.tree` / `.nwk` / `.nexus` / `
 | `display_mode` | int? | 否 | — | `1` 矩形 / `2` 环形 / `3` 无根 |
 | `extra_params` | dict? | 否 | — | 额外导出参数 |
 | `project_name` / `tree_name` / `tree_description` | str? | 否 | — | 上传元信息 |
-| `force` | bool? | 否 | `false` | 覆盖同名树（接口保留参数） |
+| `force` | bool? | 否 | `false` | 覆盖同名树（上传时传 `force=1`） |
 | `api_key` | str? | 否 | — | 显式 API Key（上传必需：参数 > 环境变量 > 密钥文件） |
 
 返回 `data`：`{tree_id, webpage, file, bytes}`，`files` 含导出文件条目。

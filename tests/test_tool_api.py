@@ -149,12 +149,19 @@ def test_upload_export_impl_success(
         return_value=MockResponse(200, content=payload, headers={"content-type": "application/pdf"})
     )
     res = _upload_export_impl(
-        runtime, None, "data/tree.nwk", None, None, "pdf", 0, None, None, 300, None, None, None, None,
-        "proj", "tn", "td", False, API_KEY,
+        runtime, None, "data/tree.nwk", None, None, "pdf", 0, None, None, 300, None, None, 2, None,
+        "proj", "tn", "td", True, API_KEY,
     )
     assert res.success is True
     assert res.data["tree_id"] == "888"
     assert Path(res.data["file"]).is_file()
+    import urllib.parse
+
+    upload_body = respx_mock.post(UPLOAD_URL).calls[0].request.content
+    assert b'name="force"' in upload_body
+    export_body = respx_mock.post(EXPORT_URL).calls[0].request.content.decode("utf-8")
+    form = urllib.parse.parse_qs(export_body)
+    assert form["display_mode"] == ["2"]
 
 
 def test_upload_export_impl_bad_display_mode(runtime, tree32_text: str) -> None:

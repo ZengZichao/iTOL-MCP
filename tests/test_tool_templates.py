@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import pytest
 
-from itol_mcp.exceptions import UsageError
+from itol_mcp.exceptions import UsageError, WorkspaceError
 from itol_mcp.tools.common import Runtime
 from itol_mcp.tools.template_tools import (
     _binary_impl,
@@ -767,3 +767,11 @@ def test_color_strip_taxonomy_driven(runtime: Runtime, tree32_text: str, tax32_t
     text = _read_result(runtime, res)
     assert "DATASET_COLORSTRIP" in text
     assert "Pseudomonadota" in text
+
+
+def test_table_file_respects_max_rows(runtime: Runtime) -> None:
+    """table_file 解析受配置 max_rows 限制。"""
+    runtime.config.max_rows = 2
+    runtime.workspace.write_text("data/small.csv", "id,v\nA,1\nB,2\nC,3\n")
+    with pytest.raises(WorkspaceError, match="max_rows"):
+        _simple_bar_impl(runtime, None, "data/small.csv", "v", "#3c5484", 50, None, None, False)

@@ -176,10 +176,10 @@ def extract_taxonomy_from_names(
 
 
 def extract_taxonomy_from_table(
-    tree_text: str, taxonomy_text: str, id_column: str = "id"
+    tree_text: str, taxonomy_text: str, id_column: str = "id", max_rows: int | None = None
 ) -> pd.DataFrame:
     """加载分类表，补齐树中遗漏的末端（缺失行留空）。"""
-    df = load_taxonomy_table(taxonomy_text, id_column=id_column)
+    df = load_taxonomy_table(taxonomy_text, id_column=id_column, max_rows=max_rows)
     tree = parse_tree(tree_text)
     present = set(df[id_column].astype(str))
     missing = [t for t in (n.taxon.label for n in tree.leaf_node_iter()) if t and t not in present]
@@ -192,9 +192,11 @@ def extract_taxonomy_from_table(
     return df
 
 
-def load_taxonomy_table(text: str, id_column: str = "id") -> pd.DataFrame:
+def load_taxonomy_table(
+    text: str, id_column: str = "id", max_rows: int | None = None
+) -> pd.DataFrame:
     """加载分类表（CSV/TSV），校验 ID 列存在。"""
-    df = parse_table_text(text)
+    df = parse_table_text(text, max_rows=max_rows)
     if id_column not in df.columns:
         raise TaxonomyError(f"分类表缺少 ID 列 {id_column!r}（现有列：{list(df.columns)[:10]}）")
     df[id_column] = df[id_column].astype(str).str.strip()
@@ -345,6 +347,7 @@ def check_monophyly(
     taxa: list[str] | None = None,
     id_column: str = "id",
     _member_limit: int | None = 50,
+    max_rows: int | None = None,
 ) -> list[dict[str, Any]]:
     """检查指定等级的单系性，返回每个类群的判定结果。
 
@@ -352,7 +355,7 @@ def check_monophyly(
     场景传入 None 获取完整成员列表，避免大组被截断导致模板缺行）。
     """
     tree = parse_tree(tree_text)
-    df = load_taxonomy_table(taxonomy_text, id_column=id_column)
+    df = load_taxonomy_table(taxonomy_text, id_column=id_column, max_rows=max_rows)
 
     col = _resolve_rank_column(df, rank)
     if col is None and not taxa:
@@ -422,6 +425,7 @@ def check_and_style(
     action: str,
     color: str | None = None,
     strict: bool = False,
+    max_rows: int | None = None,
 ) -> dict[str, Any]:
     """单系群判定 → 条件美化。
 
@@ -441,7 +445,14 @@ def check_and_style(
 
     color = validate_color(color)
 
-    results = check_monophyly(tree_text, taxonomy_text, rank, taxa=[taxon], _member_limit=None)
+    results = check_monophyly(
+        tree_text,
+        taxonomy_text,
+        rank,
+        taxa=[taxon],
+        _member_limit=None,
+        max_rows=max_rows,
+    )
     if not results:
         raise TaxonomyError(f"类群 {taxon} 在分类表中不存在")
     info = results[0]
@@ -526,6 +537,7 @@ def build_color_strip_rows(
     column: str,
     palette: str | None = None,
     explicit_colors: dict | None = None,
+    max_rows: int | None = None,
 ) -> tuple[list[dict], list[str]]:
     """分类学驱动着色：按分类列给每个末端分配颜色。
 
@@ -533,7 +545,7 @@ def build_color_strip_rows(
     """
     from itol_mcp.utils.color_tools import build_category_color_map
 
-    df = load_taxonomy_table(taxonomy_text, id_column=id_column)
+    df = load_taxonomy_table(taxonomy_text, id_column=id_column, max_rows=max_rows)
     if column not in df.columns:
         raise TaxonomyError(f"分类表缺少列 {column!r}（现有列：{list(df.columns)[:12]}）")
     value_map: dict[str, str] = {}
@@ -562,12 +574,13 @@ def numeric_column_values(
     taxonomy_text: str,
     id_column: str,
     column: str,
+    max_rows: int | None = None,
 ) -> list[tuple[str, float]]:
     """提取指定列的数值（用于 simple_bar/heatmap/gradient 等数值型模板）。
 
     返回 ``[(id, value)]``，非数值单元格按 0 处理并附带警告（由调用方生成）。
     """
-    df = load_taxonomy_table(taxonomy_text, id_column=id_column)
+    df = load_taxonomy_table(taxonomy_text, id_column=id_column, max_rows=max_rows)
     if column not in df.columns:
         raise TaxonomyError(f"分类表缺少列 {column!r}（现有列：{list(df.columns)[:12]}）")
     result: list[tuple[str, float]] = []

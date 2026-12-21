@@ -129,6 +129,7 @@ def _validate_inputs_impl(
         sequence_text=seq_text,
         alphabet=alphabet,
         id_column=id_column,
+        max_rows=runtime.config.max_rows,
     )
     all_passed = result["all_passed"]
     msg = "全部校验通过" if all_passed else "存在需关注的问题（WARN/ERROR/CRITICAL），详见 checks"

@@ -56,10 +56,13 @@ def read_text_file(path: Path, max_bytes: int | None = None) -> str:
         raise WorkspaceError(f"文件不是有效 UTF-8 文本：{path}（{exc}）") from exc
 
 
-def parse_table_text(text: str, sep: str | None = None) -> pd.DataFrame:
+def parse_table_text(
+    text: str, sep: str | None = None, max_rows: int | None = None
+) -> pd.DataFrame:
     """解析 CSV/TSV 表格文本为 DataFrame。
 
     ``sep`` 为 None 时自动嗅探（Tab 优先，其次逗号），支持首行表头。
+    ``max_rows`` 非空时，解析后的数据行数超过上限将抛 ``WorkspaceError``。
     """
     if not text.strip():
         raise WorkspaceError("表格内容为空")
@@ -81,6 +84,10 @@ def parse_table_text(text: str, sep: str | None = None) -> pd.DataFrame:
     df = df.dropna(how="all")
     if df.empty:
         raise WorkspaceError("表格没有有效数据行")
+    if max_rows is not None and len(df) > max_rows:
+        raise WorkspaceError(
+            f"表格行数 {len(df)} 超过上限 max_rows={max_rows}，请精简表格或在配置文件中调整 max_rows"
+        )
     # 列去空白
     df.columns = [str(c).strip() for c in df.columns]
     return df

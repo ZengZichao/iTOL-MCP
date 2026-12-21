@@ -18,6 +18,15 @@
 
 - `pandas` 约束调整为 `>=2.0,<4.0`（Dependabot），并同步 `environment.yml`。
 
+### 修复与变更
+
+- 修复 `itol_upload_and_export` 未向下转发 `force` 与 `display_mode` 参数的问题，并补充请求体测试；
+- 修复 `itol_health_check` 在仅通过环境变量 `ITOL_API_KEY` 配置密钥且密钥文件不存在时
+  `key_file.stat()` 抛 `FileNotFoundError` 的问题；
+- `max_rows`（默认 200,000）现已在所有工作区表格解析路径中强制校验，超限返回明确错误；
+- 移除未生效的 `template_dir` 配置项与 `effective_template_dir()`；模板输出固定写入
+  `<workspace>/templates/`，可通过各模板工具 `output` 参数指定路径。
+
 ## 0.1.0（2026-10-19）
 
 iTOL-MCP 首个发布版：基于 MCP（Model Context Protocol）的 iTOL 服务端，使 AI 助手可通过标准

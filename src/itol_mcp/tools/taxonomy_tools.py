@@ -174,7 +174,9 @@ def _taxonomy_extract_impl(
         df = pd.DataFrame(rows, columns=columns)
         preview = rows[:5]
     else:
-        df = load_taxonomy_table(tax_text, id_column="id")  # type: ignore[arg-type]
+        if tax_text is None:
+            raise UsageError("需要提供分类表（taxonomy 或 taxonomy_file）")
+        df = load_taxonomy_table(tax_text, id_column="id", max_rows=runtime.config.max_rows)
         records = taxonomy_table_to_records(df, id_column="id")
         rows = records
         columns = list(df.columns)
@@ -231,8 +233,18 @@ def _monophyly_impl(
         runtime, inline=taxonomy, table_file=taxonomy_file, group_name="分类表"
     )
     taxa_list = split_commas(taxa) or None
+    if not tree_text:
+        raise UsageError("需要提供树（tree 或 tree_file）")
+    if not tax_text:
+        raise UsageError("需要提供分类表（taxonomy 或 taxonomy_file）")
 
-    results = check_monophyly(tree_text, tax_text, rank=rank, taxa=taxa_list)  # type: ignore[arg-type]
+    results = check_monophyly(
+        tree_text,
+        tax_text,
+        rank=rank,
+        taxa=taxa_list,
+        max_rows=runtime.config.max_rows,
+    )
     summary = summarize_monophyly(results)
 
     output_file = None
@@ -291,7 +303,14 @@ def _check_and_style_impl(
             raise UsageError("无法从树末端名称自动提取分类学信息，请提供 taxonomy/taxonomy_file")
 
     result = check_and_style(
-        tree_text, tax_text, taxon=taxon, rank=rank, action=action, color=color, strict=strict
+        tree_text,
+        tax_text,
+        taxon=taxon,
+        rank=rank,
+        action=action,
+        color=color,
+        strict=strict,
+        max_rows=runtime.config.max_rows,
     )
 
     output_file = None
