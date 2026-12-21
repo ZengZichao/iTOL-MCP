@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from itol_mcp.tools.common import MCPServerLike, Runtime, execute  # noqa: F401 —— 供测试直接引用
 
-# 全部工具名（与《04 §4.10》矩阵一致，顺序即分组顺序）
+# 全部工具名（顺序即分组顺序）
 ALL_TOOLS: tuple[str, ...] = (
     # A 工作区与文件
     "itol_workspace_list",

@@ -2,11 +2,21 @@
 
 ## Unreleased
 
-### 仓库规范
+### 文档体系与仓库规范
 
+- 重写中英文 README：补充目录、环境要求、安装、快速开始、工作流示例、示例脚本说明与文档导航，
+  修正示例脚本与工具描述中的过时内容；
+- 重写 `docs/configuration.md`、`docs/tools.md`、`docs/templates.md`、`docs/security.md`、
+  `docs/faq.md`，使其与当前实现（工具签名、默认值、配置优先级、模板注册表与安全行为）一致；
+- 新增 `docs/README.md` 文档索引与阅读路线；
 - 新增 `CONTRIBUTING.md`（贡献指南）与 `SECURITY.md`（安全政策）；
 - 新增 `.github/CODEOWNERS`、`.github/dependabot.yml`、PR 模板与 Issue 模板（含私有漏洞报告入口）；
-- README（中/英）补充指向贡献指南与安全政策的链接。
+- 清理源码 docstring 中指向内部设计文档的引用；仓库仅保留公开文档，不包含开发方案、审阅文档、
+  修复报告或手稿内容。
+
+### 依赖
+
+- `pandas` 约束调整为 `>=2.0,<4.0`（Dependabot），并同步 `environment.yml`。
 
 ## 0.1.0（2026-10-19）
 

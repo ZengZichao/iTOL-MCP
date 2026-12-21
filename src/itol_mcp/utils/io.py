@@ -138,7 +138,7 @@ def detect_control_chars(text: str) -> list[str]:
 
 
 def translate_itol_api_error(text: str) -> str:
-    """iTOL 批量接口错误原文 → 友好中文提示（基于附录 B 映射表）。"""
+    """iTOL 批量接口错误原文 → 友好中文提示。"""
     upper = text.upper()
     if not text.strip():
         return "iTOL 服务器返回空响应：请检查模板文件格式或稍后重试"

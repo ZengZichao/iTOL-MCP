@@ -1,6 +1,6 @@
 """工具层共享：运行时上下文（Runtime）与通用参数解析辅助函数。
 
-工具层职责（见《05 §5.8》）：
+工具层职责：
 - 参数互斥校验（``tree`` vs ``tree_file`` 等）→ ``UsageError``（中文可读）；
 - 调用服务层完成领域逻辑；
 - 将 ``ItolMCPError`` 抑或未受控异常统一转为 ``ToolResult`` 字典。
@@ -23,7 +23,7 @@ from itol_mcp.utils.io import parse_table_text
 from itol_mcp.utils.logger import get_logger
 from itol_mcp.utils.result import ToolResult
 
-# 单文件读取上限（1MB）：超过提示改用工作区直连（见工具 2 规范）
+# 单文件读取上限（1MB）：超过提示改用工作区直连
 PREVIEW_MAX_BYTES = 1024 * 1024
 
 _F = TypeVar("_F", bound=Callable[..., Any])

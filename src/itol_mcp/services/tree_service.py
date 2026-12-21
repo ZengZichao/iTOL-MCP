@@ -1,4 +1,4 @@
-"""树服务：Newick/Nexus 检测、解析、统计、输入校验（实现设计第 5.4 节）。"""
+"""树服务：Newick/Nexus 检测、解析、统计、输入校验。"""
 
 from __future__ import annotations
 
@@ -154,7 +154,7 @@ def summarize_file_or_text(value: str, source: str = "text") -> TreeSummary:
 
 
 # ---------------------------------------------------------------------------
-# 输入校验（实现设计第 5.4 节：PASS / WARN / CRITICAL 矩阵）
+# 输入校验（PASS / WARN / ERROR / CRITICAL 矩阵）
 # ---------------------------------------------------------------------------
 
 

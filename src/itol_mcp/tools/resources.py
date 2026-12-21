@@ -1,4 +1,4 @@
-"""资源（Resources）定义：3 个 help 资源（见《04 §4.8》）。
+"""资源（Resources）定义：3 个 help 资源。
 
 - ``itol://help/template-types``：32 种模板类型速查（Markdown，机器可读版见工具 ``itol_template_types``）
 - ``itol://help/batch-api``：iTOL 批量接口参数速查（上传/导出/删除）
@@ -84,8 +84,8 @@ def _template_types_markdown() -> str:
         "COLOR #ff0000",
         "STRIP_WIDTH 50",
         "DATA",
-        "TaxonA\t#4477AA\tProteobacteria",
-        "TaxonB\t#EE6677\tFirmicutes",
+        "TaxonA\tProteobacteria\t#4477AA",
+        "TaxonB\tFirmicutes\t#EE6677",
         "```",
         "",
     ]

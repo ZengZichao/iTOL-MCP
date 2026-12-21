@@ -8,6 +8,12 @@ authors:
 version: 0.1.0
 date-released: 2026-10-19
 license: MIT
+repository-code: "https://github.com/ZengZichao/iTOL-MCP"
+url: "https://github.com/ZengZichao/iTOL-MCP"
+abstract: >-
+  An MCP (Model Context Protocol) server that automates iTOL phylogenetic tree
+  visualization workflows, including tree inspection, taxonomy and monophyly
+  analysis, annotation template generation, batch upload, and export.
 keywords:
   - MCP
   - iTOL

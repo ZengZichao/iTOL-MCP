@@ -1,4 +1,4 @@
-"""MCP 服务器装配入口（实现设计第 5.9 节）。
+"""MCP 服务器装配入口。
 
 支持两种传输方式：
 - stdio（默认）：供 Claude Desktop / Cursor / CatPaw / Claude Code 等客户端注册；
@@ -151,7 +151,9 @@ def get_arg_parser() -> argparse.ArgumentParser:
         "--config", default=None, help="配置文件路径（默认读取当前目录 itol_mcp.yaml）"
     )
     parser.add_argument(
-        "--workspace", default=None, help="工作区目录（覆盖环境变量 ITOL_MCP_WORKSPACE 与配置）"
+        "--workspace",
+        default=None,
+        help="工作区目录（未设置 ITOL_MCP_WORKSPACE 时覆盖配置文件中的 workspace_dir）",
     )
     parser.add_argument(
         "--set-api-key", action="store_true", help="交互式写入 iTOL API Key（不回显）后退出"

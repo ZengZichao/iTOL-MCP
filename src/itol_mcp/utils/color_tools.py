@@ -6,7 +6,7 @@ import re
 
 from itol_mcp.exceptions import TemplateError
 
-# 5 套预置调色板（附录 A.3）
+# 5 套预置调色板（色盲友好）
 PALETTES: dict[str, tuple[str, ...]] = {
     "tol_bright": ("#4477AA", "#EE6677", "#228833", "#CCBB44", "#66CCEE", "#AA3377", "#BBBBBB"),
     "tol_vibrant": ("#EE7733", "#0077BB", "#33BBEE", "#EE3377", "#CC3311", "#009988", "#BBBBBB"),

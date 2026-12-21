@@ -25,3 +25,4 @@ Brief description of the changes.
 - [ ] Docstrings / type hints added or updated
 - [ ] Documentation updated (README.md / README_EN.md / docs/)
 - [ ] CHANGELOG.md updated
+- [ ] No internal materials committed (development plans, review notes, fix reports, manuscripts)

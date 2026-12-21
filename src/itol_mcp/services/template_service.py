@@ -1,6 +1,6 @@
-"""模板服务：类型注册表 + 统一渲染器 + 打包 + 校验（实现设计第 5.6 节）。
+"""模板服务：类型注册表 + 统一渲染器 + 打包 + 校验。
 
-类型清单与《附录A》一致：32 种模板类型（含别名），全部可通过统一入口
+类型清单：32 种模板类型（含别名），全部可通过统一入口
 ``itol_template_create`` 生成；快捷工具为参数预绑定形态。
 """
 
@@ -14,7 +14,7 @@ from itol_mcp.utils.color_tools import validate_color
 from itol_mcp.utils.io import format_number
 
 # ---------------------------------------------------------------------------
-# 参数白名单（附录 A.2 + 通用参数）
+# 参数白名单（类型专属参数 + 通用参数）
 # ---------------------------------------------------------------------------
 
 _COMMON_PARAMS = (
@@ -117,7 +117,7 @@ PARAMETER_WHITELIST: dict[str, tuple[str, ...]] = {
 
 @dataclass(frozen=True)
 class TemplateTypeInfo:
-    """模板类型元信息（与《附录A》一致）。"""
+    """模板类型元信息。"""
 
     type_name: str
     header: str

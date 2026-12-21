@@ -1,4 +1,4 @@
-"""组 D：模板生成工具（工具 9–24，见《04 §4.5》）。
+"""组 D：模板生成工具（工具 9–24）。
 
 - 工具 9：``itol_template_types``（注册表实时查询）
 - 工具 10：``itol_template_create``（统一入口，支持数据三来源）
@@ -35,7 +35,7 @@ from itol_mcp.utils.color_tools import build_category_color_map, validate_color
 from itol_mcp.utils.io import format_number
 from itol_mcp.utils.result import ToolResult
 
-# 符号形状 → iTOL SYMBOL 类型码（见《附录A A.2》）
+# 符号形状 → iTOL SYMBOL 类型码
 _SYMBOL_CODES = {
     "square": "1",
     "circle": "2",
